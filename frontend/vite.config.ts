@@ -30,6 +30,8 @@ const target = process.env.FPA_CRED_API_PROXY ?? "http://127.0.0.1:8081";
 export default defineConfig({
   vite: {
     server: {
+      // reachable over the network by IP or host name (the Windows firewall decides who may connect)
+      allowedHosts: true,
       proxy: {
         "/cash-api": {
           target,

@@ -21,6 +21,6 @@ cd /d "%~dp0backend"
 start "FPA API" /min cmd /c ""%RT%\python312\python.exe" -m uvicorn app.creditors_api.main:app --host 127.0.0.1 --port 8081 >> "%RT%\logs\api.log" 2>&1"
 
 cd /d "%~dp0frontend"
-call "%RT%\nodejs\npm.cmd" run dev -- --port 5183 --strictPort --host 127.0.0.1 >> "%RT%\logs\ui.log" 2>&1
+call "%RT%\nodejs\npm.cmd" run dev -- --port 5183 --strictPort --host 0.0.0.0 >> "%RT%\logs\ui.log" 2>&1
 echo %date% %time% UI stopped with code %errorlevel% >> "%RT%\logs\task.log"
 exit /b %errorlevel%

@@ -12,5 +12,5 @@ cd /d "%~dp0backend"
 set FPA_SOURCE=gold
 start "FPA API" "%RT%\python312\python.exe" -m uvicorn app.creditors_api.main:app --host 127.0.0.1 --port 8081
 cd /d "%~dp0frontend"
-start "FPA UI" "%RT%\nodejs\npm.cmd" run dev -- --port 5183 --host 127.0.0.1
-echo UI: http://127.0.0.1:5183   API: http://127.0.0.1:8081/docs
+start "FPA UI" "%RT%\nodejs\npm.cmd" run dev -- --port 5183 --host 0.0.0.0
+echo UI: http://127.0.0.1:5183 (network: http://THIS-SERVER-IP:5183, needs the firewall rule)   API: http://127.0.0.1:8081/docs
