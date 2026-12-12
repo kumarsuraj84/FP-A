@@ -18,3 +18,4 @@ discovery_run_01_state.json
 local_entries.json
 registry_overlay.json
 !config/source_registry_seed.csv
+reference_local/
